@@ -1,54 +1,149 @@
-# MoongCare Server
+<div align="center">
 
-'뭉이' 캐릭터와 음성으로 대화하며 감정을 분석하고, 대화 종료 시 자동으로
-일기를 생성해주는 FastAPI 백엔드. STT(SenseVoice) → SER(emotion2vec) →
-LLM 대화(OpenAI) → TTS(OpenAI gpt-4o-mini-tts) → 일기 생성(OpenAI) 파이프라인을
-하나의 서버로 묶는다.
+# 🌙 뭉이 (Moongi)
 
-<p align="center">
-  <img src="docs/images/team-lamp.jpg" width="45%" alt="뭉이 무드램프 시연 부스" />
-  <img src="docs/images/team-poster.jpg" width="45%" alt="팀원과 포스터" />
-</p>
+### 목소리의 감정을 듣고, 빛으로 위로하는 AI 무드램프
 
----
+**음성 감정 인식(SER) 기반 감정 힐링 & 수면 케어 스마트 무드램프**
 
-## 전시 및 발표: KOICA × 상명대 × 몽골과학기술대(MUST) 캡스톤 전시
+[![KOICA Capstone](https://img.shields.io/badge/KOICA_×_상명대_×_MUST-캡스톤_전시-1E5AA8?style=for-the-badge)](https://www.pressian.com/pages/articles/2026091709371602690)
+[![COSS 대상](https://img.shields.io/badge/🏆_COSS_스타트업_경진대회-대상-F2B705?style=for-the-badge)](https://github.com/hyun-sai/Moong-Care1)
 
-**Real-Time Voice AI Robot 'Moongi': SER-Based Emotional Healing & Sleep Care Smart Mood Lamp**
-팀: Go-Eun Lee, Jun-Hyeok Lee, Hyun-Seong Choi (상명대학교 컴퓨터과학과)
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi_5-A22846?logo=raspberrypi&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white)
 
-- **행사:** 몽골과학기술대학교 정보통신대학 역량강화사업(KOICA, 2019~2026) 종료보고회
-- **일시·장소:** 2026년 9월 11일, 몽골 울란바토르 코퍼레이트 호텔
-- **내용:** 한국 4개 팀, 몽골 5개 팀의 AI·IoT 캡스톤 디자인 작품 전시. 뭉이 무드램프를 실물로 시연함.
+<br>
 
-**언론 보도 (행사 기사)**
+<img src="docs/images/team-lamp.jpg" height="380" alt="뭉이 무드램프 시연 부스" />
+&nbsp;
+<img src="docs/images/demo.jpg" height="380" alt="현장 시연" />
+
+<sub>2026.09.11 몽골 울란바토르, KOICA 역량강화사업 종료보고회 캡스톤 전시</sub>
+
+</div>
+
+<br>
+
+## 💬 왜 만들었나
+
+> 지친 목소리로 "아… 괜찮아"라고 말해도, 텍스트만 읽는 AI에게 남는 건 "괜찮아" 세 글자뿐입니다.
+
+지금의 음성 AI는 대부분 말을 글자로 바꾼 뒤(STT) 그 글자만 분석합니다. 그래서 한숨, 비꼬는 말투, 억누른 목소리처럼 **목소리에 담긴 감정**을 놓칩니다.
+
+뭉이는 **목소리 자체의 감정(SER)** 과 **말의 내용(LLM)** 을 함께 읽고, 침대 옆 무드램프의 **빛과 목소리**로 반응합니다.
+
+<br>
+
+## ✨ 주요 기능
+
+| | 기능 | 설명 |
+|:-:|---|---|
+| 🎙️ | **목소리 감정 인식** | emotion2vec으로 음성 감정을 분석하고, 14가지 세부 감정으로 정리 |
+| 🧠 | **숨은 감정 구분** | 음성 감정과 LLM을 함께 써서 비꼬는 말투, 억누른 감정을 구분 |
+| 💡 | **실시간 감정 조명** | 대화 중 감정에 맞춰 24구 NeoPixel LED 색이 바뀜 |
+| 🌙 | **수면 케어 모드** | 대화가 끝나면 쌓인 감정에 맞는 수면 색 4가지 중 하나로 전환, 2분 30초 뒤 자동 종료 |
+| 💌 | **뭉이의 마음 편지** | 대화 세션의 감정을 화면으로 정리하고 음성으로 들려줌 |
+| 🗣️ | **먼저 말 걸기** | 뭉이가 먼저 질문해서 자연스럽게 이야기를 꺼내게 함 |
+
+<br>
+
+## 🔧 하드웨어
+
+<table>
+<tr>
+<td width="55%">
+
+3D 프린팅한 램프 안에 아래 부품을 넣었습니다.
+
+- **Raspberry Pi 5**
+- **ReSpeaker 2** 마이크
+- 스피커
+- 버튼 1개
+- **24구 NeoPixel LED 링**
+
+버튼 하나로 녹음부터 감정 응답, 수면 케어까지 동작합니다.
+
+</td>
+<td width="45%" align="center">
+<img src="docs/images/team-poster.jpg" width="260" alt="팀원과 포스터" />
+</td>
+</tr>
+</table>
+
+<br>
+
+## 🔄 동작 흐름
+
+| 단계 | 동작 |
+|:-:|---|
+| 1️⃣ | **버튼 1번** 녹음 시작 → **버튼 2번** 녹음 끝, 서버로 전송 |
+| 2️⃣ | **SenseVoice**로 텍스트 변환 · **emotion2vec**으로 음성 감정 분석 |
+| 3️⃣ | 9가지 감정을 **14가지 세부 감정**으로 정리 |
+| 4️⃣ | **LLM** 공감 응답 생성 → **TTS** 음성 합성 |
+| 5️⃣ | 라즈베리파이 스피커로 재생 + **LED 감정 색** |
+| 🌙 | **길게 누르기**: 쌓인 감정에 맞는 수면 색 → 2분 30초 뒤 자동 종료 |
+
+<br>
+
+## 📊 결과
+
+| 항목 | 결과 |
+|---|---|
+| ⚡ 응답 속도 | 6단계 백엔드 파이프라인이 **1.5초 안에** 동작 |
+| 🎭 숨은 감정 | 빈정거림·억누른 말투가 담긴 음성 20개로 내부 평가 (표준 데이터셋 벤치마크는 아님) |
+| 💡 조명·수면 | 실시간 LED 색 변화, 수면 색 자동 전환, 자동 전원 종료 동작 확인 |
+| 💌 화면 | 먼저 말 걸기와 "뭉이의 마음 편지" 화면 동작 확인 |
+
+<details>
+<summary><b>📄 포스터 크게 보기</b></summary>
+<br>
+<p align="center"><img src="docs/images/poster.jpg" width="700" alt="캡스톤 포스터" /></p>
+</details>
+
+<br>
+
+## 🏆 전시와 수상
+
+**🇲🇳 KOICA × 상명대 × 몽골과학기술대(MUST) 캡스톤 전시**
+- 몽골과학기술대학교 정보통신대학 역량강화사업(KOICA, 2019~2026) 종료보고회
+- 2026년 9월 11일, 몽골 울란바토르 코퍼레이트 호텔
+- 한국 4개 팀, 몽골 5개 팀의 AI·IoT 캡스톤 작품 전시에서 뭉이를 실물로 시연
+
+**📰 행사 보도**
 - [프레시안: 상명대, 몽골 ICT 교육·연구 역량 강화…7년 사업 마무리 (2026.09.17)](https://www.pressian.com/pages/articles/2026091709371602690)
-- [충남일보: 상명대, 6년간 이어온 몽골 ICT 교육·연구 역량강화 성과 한자리에…사업 종료보고회 개최 (2026.09.17)](https://www.chungnamilbo.co.kr/news/articleView.html?idxno=910341)
+- [충남일보: 상명대, 6년간 이어온 몽골 ICT 교육·연구 역량강화 성과 한자리에 (2026.09.17)](https://www.chungnamilbo.co.kr/news/articleView.html?idxno=910341)
 
-> 기사는 종료보고회 전체를 다루며, 캡스톤 작품 전시를 함께 소개합니다.
+<sub>기사는 종료보고회 전체를 다루며, 캡스톤 작품 전시를 함께 소개합니다.</sub>
 
-### 하드웨어와 시연
+**🏆 제3회 COSS 스타트업 경진대회 대상**
+- 뭉케어의 첫 버전(웹 프로토타입)으로 수상 → [Moong-Care1 저장소](https://github.com/hyun-sai/Moong-Care1)
+- 이번 저장소는 그 아이디어를 **실제 하드웨어 무드램프**로 만든 버전입니다.
 
-3D 프린팅한 무드램프 안에 Raspberry Pi 5, 마이크(ReSpeaker 2), 스피커, 버튼, 24구 NeoPixel LED 링을 넣었다. 버튼 하나로 녹음부터 감정 응답, 수면 케어까지 동작한다.
+<br>
 
-1. 버튼 1번: 녹음 시작, 버튼 2번: 녹음 종료 후 서버로 전송
-2. 서버: SenseVoice로 텍스트 변환, emotion2vec으로 음성 감정 분석 → 14가지 세부 감정으로 정리 → LLM이 공감 응답 생성 → TTS
-3. 라즈베리파이 스피커로 응답 재생, 감정에 맞춰 LED 색이 바뀜
-4. 길게 누르면 수면 모드: 대화에서 쌓인 감정에 맞는 수면 색 4가지 중 하나로 바뀌고, 2분 30초 뒤 자동으로 꺼짐
+## 👥 팀
 
-### 결과 (포스터 기준)
+<table>
+<tr>
+<td align="center"><a href="https://github.com/leegoeun-art"><img src="https://github.com/leegoeun-art.png" width="90" /><br><b>이고은</b></a><br><sub>@leegoeun-art</sub></td>
+<td align="center"><a href="https://github.com/somgam6373"><img src="https://github.com/somgam6373.png" width="90" /><br><b>이준혁</b></a><br><sub>@somgam6373</sub></td>
+<td align="center"><a href="https://github.com/hyun-sai"><img src="https://github.com/hyun-sai.png" width="90" /><br><b>최현성</b></a><br><sub>@hyun-sai</sub></td>
+</tr>
+</table>
 
-- 6단계 백엔드 파이프라인이 1.5초 안에 동작
-- 음성 감정(SER)과 LLM을 함께 써서 비꼬는 말투와 숨긴 감정을 구분 (빈정거림·억누른 말투가 담긴 음성 20개로 내부 평가, 표준 데이터셋 벤치마크는 아님)
-- 대화 중 실시간 LED 색 변화, 수면 색 자동 전환, 자동 전원 종료 동작 확인
-- 먼저 말을 거는 질문과 세션 감정 화면("뭉이의 마음 편지") 동작 확인
+<sub>상명대학교 컴퓨터과학과</sub>
 
-<p align="center">
-  <img src="docs/images/demo.jpg" width="45%" alt="현장 시연" />
-  <img src="docs/images/poster.jpg" width="45%" alt="캡스톤 포스터" />
-</p>
+<br>
 
 ---
+
+# 🛠 서버 개발 문서
+
+아래는 MoongCare 서버(FastAPI)의 구조와 실행 방법입니다.
+
+'뭉이' 캐릭터와 음성으로 대화하며 감정을 분석하고, 대화 종료 시 자동으로 일기를 생성해주는 FastAPI 백엔드. STT(SenseVoice) → SER(emotion2vec) → LLM 대화(OpenAI) → TTS(OpenAI gpt-4o-mini-tts) → 일기 생성(OpenAI) 파이프라인을 하나의 서버로 묶는다.
 
 ## 아키텍처 한 줄 요약
 
