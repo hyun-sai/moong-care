@@ -5,6 +5,49 @@
 LLM 대화(OpenAI) → TTS(OpenAI gpt-4o-mini-tts) → 일기 생성(OpenAI) 파이프라인을
 하나의 서버로 묶는다.
 
+<p align="center">
+  <img src="docs/images/team-lamp.jpg" width="45%" alt="뭉이 무드램프 시연 부스" />
+  <img src="docs/images/team-poster.jpg" width="45%" alt="팀원과 포스터" />
+</p>
+
+---
+
+## 전시 및 발표: KOICA × 상명대 × 몽골과학기술대(MUST) 캡스톤 전시
+
+**Real-Time Voice AI Robot 'Moongi': SER-Based Emotional Healing & Sleep Care Smart Mood Lamp**
+팀: Go-Eun Lee, Jun-Hyeok Lee, Hyun-Seong Choi (상명대학교 컴퓨터과학과)
+
+- **행사:** 몽골과학기술대학교 정보통신대학 역량강화사업(KOICA, 2019~2026) 종료보고회
+- **일시·장소:** 2026년 9월 11일, 몽골 울란바토르 코퍼레이트 호텔
+- **내용:** 한국 4개 팀, 몽골 5개 팀의 AI·IoT 캡스톤 디자인 작품 전시. 뭉이 무드램프를 실물로 시연함.
+
+**언론 보도 (행사 기사)**
+- [프레시안: 상명대, 몽골 ICT 교육·연구 역량 강화…7년 사업 마무리 (2026.09.17)](https://www.pressian.com/pages/articles/2026091709371602690)
+- [충남일보: 상명대, 6년간 이어온 몽골 ICT 교육·연구 역량강화 성과 한자리에…사업 종료보고회 개최 (2026.09.17)](https://www.chungnamilbo.co.kr/news/articleView.html?idxno=910341)
+
+> 기사는 종료보고회 전체를 다루며, 캡스톤 작품 전시를 함께 소개합니다.
+
+### 하드웨어와 시연
+
+3D 프린팅한 무드램프 안에 Raspberry Pi 5, 마이크(ReSpeaker 2), 스피커, 버튼, 24구 NeoPixel LED 링을 넣었다. 버튼 하나로 녹음부터 감정 응답, 수면 케어까지 동작한다.
+
+1. 버튼 1번: 녹음 시작, 버튼 2번: 녹음 종료 후 서버로 전송
+2. 서버: SenseVoice로 텍스트 변환, emotion2vec으로 음성 감정 분석 → 14가지 세부 감정으로 정리 → LLM이 공감 응답 생성 → TTS
+3. 라즈베리파이 스피커로 응답 재생, 감정에 맞춰 LED 색이 바뀜
+4. 길게 누르면 수면 모드: 대화에서 쌓인 감정에 맞는 수면 색 4가지 중 하나로 바뀌고, 2분 30초 뒤 자동으로 꺼짐
+
+### 결과 (포스터 기준)
+
+- 6단계 백엔드 파이프라인이 1.5초 안에 동작
+- 음성 감정(SER)과 LLM을 함께 써서 비꼬는 말투와 숨긴 감정을 구분 (빈정거림·억누른 말투가 담긴 음성 20개로 내부 평가, 표준 데이터셋 벤치마크는 아님)
+- 대화 중 실시간 LED 색 변화, 수면 색 자동 전환, 자동 전원 종료 동작 확인
+- 먼저 말을 거는 질문과 세션 감정 화면("뭉이의 마음 편지") 동작 확인
+
+<p align="center">
+  <img src="docs/images/demo.jpg" width="45%" alt="현장 시연" />
+  <img src="docs/images/poster.jpg" width="45%" alt="캡스톤 포스터" />
+</p>
+
 ---
 
 ## 아키텍처 한 줄 요약
